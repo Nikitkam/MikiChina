@@ -83,7 +83,7 @@ table.cf{border-collapse:collapse;width:100%;font-size:14px}.cf th,.cf td{border
 </head>
 <body>
 <div class="wrap"><main id="app"></main>
-<p class="note">Озвучка — записи диктора из открытого проекта <a href="https://github.com/hugolpz/audio-cmn">audio-cmn</a> (Chen Wang, CC BY-SA). Раскладка таблицы — как на haohan.ru/pinyinchart. Прогресс хранится в этом браузере.</p></div>
+<p class="note">Озвучка — записи из открытых проектов <a href="https://github.com/hugolpz/audio-cmn">audio-cmn</a> (Chen Wang, CC BY-SA) и <a href="https://github.com/davinfifield/mp3-chinese-pinyin-sound">mp3-chinese-pinyin-sound</a> (public domain); тишина обрезана, громкость выровнена. Раскладка таблицы — как на haohan.ru/pinyinchart. Прогресс хранится в этом браузере.</p></div>
 <script>
 {
 const INI=['b','p','m','f','d','t','n','l','g','k','h'];
@@ -106,7 +106,7 @@ const app=document.getElementById('app');
 
 // ---------- storage ----------
 const KEY='pinyin-course-v1';
-let D={st:{},cf:{},done:{},days:[],ini:INI.slice(),fin:FIN.slice(),solo:true};
+let D={st:{},cf:{},done:{},days:[],ini:INI.slice(),fin:FIN.slice(),solo:true,voice:'v1'};
 try{Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 const today=()=>new Date().toISOString().slice(0,10);
@@ -137,12 +137,14 @@ const nextLesson=()=>L.find(l=>!(D.done[l.id]>=8))||null;
 // ---------- audio ----------
 const AUDDATA=window.AUDDATA||{};
 const aname=(s,t)=>'cmn-'+s.replace('ü','v')+t+'.mp3';
-const aurl=(s,t)=>AUDDATA[aname(s,t)]||('audio/'+aname(s,t));
+const V2MISS=['o'];
+const vfor=s=>D.voice=='v2'&&!V2MISS.includes(s)?'v2':'v1';
+const aurl=(s,t,v)=>{v=v||vfor(s);const k=v+'/'+aname(s,t);return AUDDATA[k]||('audio/'+k)};
 const player=new Audio();let queue=[],qt=null;
 function playSeq(list){queue=list.slice();clearTimeout(qt);try{player.pause()}catch(e){}nextA()}
 function nextA(){const it=queue.shift();if(!it)return;player.onended=()=>{qt=setTimeout(nextA,350)};
   player.onerror=()=>{const h=S[it[0]][it[1]-1];if(h&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(h);u.lang='zh-CN';speechSynthesis.speak(u)}catch(e){}}qt=setTimeout(nextA,900)};
-  player.src=aurl(it[0],it[1]);const p=player.play();if(p&&p.catch)p.catch(()=>{})}
+  player.src=aurl(it[0],it[1],it[2]);const p=player.play();if(p&&p.catch)p.catch(()=>{})}
 const play=(s,t)=>playSeq([[s,t]]);
 
 // ---------- navigation ----------
@@ -172,7 +174,7 @@ function home(){
   <div class="grid">
    <button class="card" id="mW" ${w?'':'disabled'}><b>Работа над ошибками</b><small>${w?w+' слогов с ошибками':'ошибок пока нет'}</small></button>
    <button class="card" id="mP"><b>Статистика</b><small>карта слогов, путаница тонов</small></button>
-   <button class="card" id="mS"><b>Что учу</b><small>выбрать согласные и гласные</small></button>
+   <button class="card" id="mS"><b>Настройки</b><small>что учу, выбор голоса</small></button>
   </div>`;
   cont.onclick=()=>nl?lesson(nl):session({title:'Ежедневная тренировка',pool:items(mine()),types:['syl','tone','pair','dict'],count:20,back:home});
   mL.onclick=lessons;mC.onclick=()=>chart(home);mP.onclick=progress;mS.onclick=settings;
@@ -308,20 +310,22 @@ function progress(){
 }
 function settings(){
   const ss=mine();
-  app.innerHTML=bar('Меню')+`<h1>Что учу</h1><p class="hint">Влияет на упражнения, ошибки и статистику. Уроки всегда идут по полному заданию.</p>
+  app.innerHTML=bar('Меню')+`<h1>Настройки</h1><h2>Что учу</h2><p class="hint">Влияет на упражнения, ошибки и статистику. Уроки всегда идут по полному заданию.</p>
   <h2>Согласные</h2><div class="chips">${INI.map(i=>`<button class="chip ${D.ini.includes(i)?'on':''}" data-i="${i}">${i}</button>`).join('')}</div>
   <h2>Гласные</h2><div class="chips">${FIN.map(f=>`<button class="chip ${D.fin.includes(f)?'on':''}" data-f="${f}">${f}</button>`).join('')}</div>
   <h2>Гласные без согласной</h2><div class="chips"><button class="chip ${D.solo?'on':''}" id="so">a, o, yi, wu, er, yu</button></div>
   <p class="hint">Сейчас: ${ss.length} слогов × 4 тона = ${ss.length*4} вариантов.</p>
   <div class="row"><button class="btn alt" id="df">Вернуть задание: b–h и a, o, i, u, er, ü</button></div>
-  <div class="row"><button class="btn alt" id="ts">▶ Проверить звук (mā)</button></div>`;
+  <h2>Голос</h2><p class="hint" style="margin-top:0">Послушай оба и выбери, какой понятнее.</p>
+  ${[['v1','Голос 1','проект audio-cmn'],['v2','Голос 2','проект mp3-chinese-pinyin-sound']].map(([k,n,src])=>`<div class="lesson ${D.voice==k?'done':''}" style="cursor:default"><span class="n">${D.voice==k?'✓':k.slice(1)}</span><span style="flex:1"><b>${n}</b><small>${src}</small></span><button class="chip" data-vp="${k}">▶ mā má mǎ mà</button><button class="chip ${D.voice==k?'on':''}" data-vs="${k}">${D.voice==k?'Выбран':'Выбрать'}</button></div>`).join('')}`;
   onBack(home);
   const tg=(arr,v)=>arr.includes(v)?arr.filter(x=>x!=v):arr.concat(v);
   app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{D.ini=INI.filter(i=>tg(D.ini,b.dataset.i).includes(i));save();settings()});
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{D.fin=FIN.filter(f=>tg(D.fin,b.dataset.f).includes(f));save();settings()});
   so.onclick=()=>{D.solo=!D.solo;save();settings()};
   df.onclick=()=>{D.ini=INI.slice();D.fin=FIN.slice();D.solo=true;save();settings()};
-  ts.onclick=()=>play('ma',1);
+  app.querySelectorAll('[data-vp]').forEach(b=>b.onclick=()=>playSeq([1,2,3,4].map(t=>['ma',t,b.dataset.vp])));
+  app.querySelectorAll('[data-vs]').forEach(b=>b.onclick=()=>{D.voice=b.dataset.vs;save();settings();playSeq([['ma',1],['ma',3]])});
 }
 // carry over old settings once
 try{const old=JSON.parse(localStorage.getItem('pinyin-bh-v1')||'null');if(old&&!localStorage.getItem(KEY)){if(old.ini)D.ini=old.ini;if(old.fin)D.fin=old.fin;if('solo'in old)D.solo=old.solo;save()}}catch(e){}
