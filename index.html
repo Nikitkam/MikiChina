@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пиньинь: b–h</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm daily drill, like a teacher's practice sheet
+   IDEA: the pinyin wall chart printed on rice paper, with a red seal stamp
+   PICTURE: the chart itself — initials down, finals across, tones in four colours
+   COLOUR and TYPE: rice paper + ink + vermilion seal; tone colours 1 red, 2 amber, 3 green, 4 blue; Noto Sans for pinyin marks, Noto Serif SC for characters
+   LAYOUT: one column, tabs on top, chart fits a 360px phone without sideways scroll */
+:root{color-scheme:light;--bg:#f7f3ea;--card:#fffdf8;--ink:#1d1a17;--mute:#6f685d;--line:#e3dccd;--red:#c8321f;--t1:#d0342c;--t2:#d98a07;--t3:#22914a;--t4:#2d67cf;--okb:#e5f3ea;--badb:#fbe8e4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171512;--card:#211e1a;--ink:#f1ece2;--mute:#a59d90;--line:#36312b;--t1:#ff6b60;--t2:#f2b03d;--t3:#4cc27a;--t4:#6f9cff;--okb:#15301f;--badb:#3a1814}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171512;--card:#211e1a;--ink:#f1ece2;--mute:#a59d90;--line:#36312b;--t1:#ff6b60;--t2:#f2b03d;--t3:#4cc27a;--t4:#6f9cff;--okb:#15301f;--badb:#3a1814}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:14px max(4vw,12px) 140px}
+header{display:flex;align-items:center;gap:12px}
+.seal{flex:none;width:46px;height:46px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font:700 26px "Noto Serif SC",serif}
+h1{font-size:24px;line-height:1.1;margin:0}
+.sub{color:var(--mute);font-size:14px;margin:2px 0 0}
+.tabs{display:flex;gap:6px;margin:16px 0;overflow-x:auto;padding-bottom:2px}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:44px;font-weight:600;font-size:15px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.warn{background:var(--badb);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+table.ch{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.ch th{font-weight:700;font-size:15px;color:var(--mute);padding:4px 0}
+.ch th.fin{color:var(--red);font-size:17px}
+.ch td{padding:0}
+.cell{width:100%;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;font-size:clamp(13px,3.8vw,17px);padding:6px 0}
+.cell.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cell.solo{border-style:dashed}
+.empty{min-height:44px;border-radius:10px;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.6}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.panel .big{font-size:34px;font-weight:700;margin:0 0 8px}
+.tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tn{border:2px solid currentColor;background:transparent;border-radius:12px;padding:8px 2px;min-height:84px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tn b{font-size:22px}.tn .hz{font:500 24px "Noto Serif SC",serif;color:var(--ink)}.tn small{font-size:11px;color:var(--mute)}
+.tn:disabled{opacity:.35;cursor:default}
+.c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c4{color:var(--t4)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1;min-height:52px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;padding:0 16px}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{background:var(--line);color:var(--mute)}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.q{text-align:center;padding:10px 0 4px}
+.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:34px;box-shadow:0 6px 0 #8f2214}
+.play:active{transform:translateY(3px);box-shadow:0 3px 0 #8f2214}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opt{min-height:64px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:24px;font-weight:700}
+.opt.ok{background:var(--okb);border-color:var(--t3)}.opt.no{background:var(--badb);border-color:var(--t1)}
+.score{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:6px}
+.read{font-size:64px;font-weight:700;text-align:center;margin:10px 0 0;line-height:1.1}
+.reveal{text-align:center;font:500 40px "Noto Serif SC",serif;min-height:56px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-width:48px;min-height:44px;font-weight:700;font-size:16px;padding:0 10px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:18px;margin:22px 0 4px}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="seal">拼</div><div><h1>Пиньинь</h1><p class="sub" id="sub">Гласные a, o, i, u, er, ü</p></div></header>
+<nav class="tabs" id="tabs"></nav>
+<div id="warn"></div>
+<main id="app"></main>
+<p class="note">Озвучка — китайский голос вашего телефона, а не записи с haohan.ru. Таблица слогов — как на haohan.ru/pinyinchart. Прогресс и настройки хранятся в этом браузере.</p>
+</div>
+<script>
+{
+const INI=['b','p','m','f','d','t','n','l','g','k','h'];
+const FIN=['a','o','i','u','er','ü'];
+// slog -> examples for tones 1..4 ('' = no common syllable/example)
+const S={
+ 'a':['阿','','',''],'o':['噢','','',''],'yi':['衣','姨','以','意'],'wu':['屋','无','五','物'],'er':['','儿','耳','二'],'yu':['迂','鱼','雨','玉'],
+ 'ba':['八','拔','把','爸'],'pa':['趴','爬','','怕'],'ma':['妈','麻','马','骂'],'fa':['发','罚','法',''],'da':['搭','达','打','大'],'ta':['他','','塔','踏'],'na':['','拿','哪','那'],'la':['拉','','喇','辣'],'ga':['嘎','','',''],'ka':['咖','','卡',''],'ha':['哈','','',''],
+ 'bo':['波','博','跛',''],'po':['坡','婆','叵','破'],'mo':['摸','魔','','末'],'fo':['','佛','',''],
+ 'bi':['逼','鼻','笔','必'],'pi':['批','皮','匹','屁'],'mi':['眯','迷','米','密'],'di':['低','敌','底','地'],'ti':['梯','题','体','替'],'ni':['妮','泥','你','腻'],'li':['','离','里','力'],
+ 'bu':['','','补','布'],'pu':['扑','葡','普','瀑'],'mu':['','','母','木'],'fu':['夫','福','府','父'],'du':['督','读','赌','度'],'tu':['突','图','土','兔'],'nu':['','奴','努','怒'],'lu':['噜','炉','鲁','路'],'gu':['姑','','古','故'],'ku':['哭','','苦','裤'],'hu':['呼','湖','虎','户'],
+ 'nü':['','','女',''],'lü':['','驴','旅','绿']};
+const SOLO={a:'a',o:'o',i:'yi',u:'wu',er:'er','ü':'yu'};
+const syl=(ini,fin)=>{if(!ini)return SOLO[fin];if(fin=='er')return null;const s=ini+fin;return S[s]?s:null};
+const MK={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
+function mark(s,t){const v=s=='er'?'e':s.endsWith('ü')?'ü':s.slice(-1);const i=s.lastIndexOf(v);return s.slice(0,i)+MK[v][t-1]+s.slice(i+1)}
+const NAMES=['','1-й тон — ровный высокий','2-й — восходящий','3-й — нисходяще-восходящий','4-й — резкий нисходящий'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app'),tabs=document.getElementById('tabs'),warn=document.getElementById('warn');
+// settings
+const KEY='pinyin-bh-v1';let cfg={ini:INI.slice(),fin:FIN.slice(),solo:true,st:{}};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
+function items(){const out=[];for(const f of FIN){if(!cfg.fin.includes(f))continue;if(cfg.solo)out.push(SOLO[f]);for(const i of INI){if(!cfg.ini.includes(i))continue;const s=syl(i,f);if(s)out.push(s)}}return out}
+function pool(){const out=[];for(const s of items())S[s].forEach((h,t)=>{if(h)out.push({s,t:t+1,h})});return out}
+// speech
+let voice=null;
+let warnOk=false;function pickVoice(){const v=(speechSynthesis.getVoices?speechSynthesis.getVoices():[]).filter(v=>/^zh|cmn/i.test(v.lang));voice=v.find(v=>/zh[-_]CN/i.test(v.lang))||v.find(v=>!/HK|yue/i.test(v.lang))||v[0]||null;
+  warn.innerHTML=(voice||!warnOk)?'':'<div class="warn">Не нашёл китайский голос на этом устройстве. Если звука нет: установите китайский (мандарин) голос в настройках телефона — «Озвучивание»/«Синтез речи» — и обновите страницу.</div>'}
+const hasTTS='speechSynthesis' in window;
+if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(()=>{warnOk=true;pickVoice()},1500)}else warn.innerHTML='<div class="warn">Этот браузер не умеет озвучивать текст. Откройте страницу в Chrome или Safari.</div>';
+function say(list){if(!hasTTS)return;try{speechSynthesis.cancel();for(const h of [].concat(list)){const u=new SpeechSynthesisUtterance(h);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=.7;speechSynthesis.speak(u)}}catch(e){}}
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function stat(k,ok){const s=cfg.st[k]||[0,0];s[ok?0:1]++;cfg.st[k]=s;save()}
+// views
+const VIEWS=[['chart','Таблица'],['hear','Узнай слог'],['tone','Узнай тон'],['read','Прочитай'],['set','Что учу']];
+let cur='chart';
+function nav(v){cur=v;tabs.innerHTML=VIEWS.map(([k,n])=>`<button class="tab ${k==v?'on':''}" data-v="${k}">${n}</button>`).join('');tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>nav(b.dataset.v));
+  document.getElementById('sub').textContent='Согласные: '+cfg.ini.join(' ')+' · гласные: '+cfg.fin.join(', ');
+  ({chart,hear,tone,read,set})[v]();}
+let selS=null;
+function chart(){
+  const fins=FIN.filter(f=>cfg.fin.includes(f)),inis=INI.filter(i=>cfg.ini.includes(i));
+  const rows=[[null,'отдельно'],...inis.map(i=>[i,i])];
+  app.innerHTML=`<table class="ch"><thead><tr><th style="width:15%"></th>${fins.map(f=>`<th class="fin">${f}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(([i,lab])=>`<tr><th>${i?esc(lab):'—'}</th>${fins.map(f=>{const s=syl(i,f);return `<td>${s?`<button class="cell ${i?'':'solo'} ${s==selS?'sel':''}" data-s="${s}">${esc(s)}</button>`:'<div class="empty"></div>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>
+  <p class="hint">Строка «—» — гласная без согласной (пишется yi, wu, yu). Пустые клетки — таких слогов нет. Нажмите слог.</p>
+  <div id="pan"></div>`;
+  app.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{selS=b.dataset.s;app.querySelectorAll('.cell').forEach(x=>x.classList.toggle('sel',x==b));panel(selS)});
+  if(selS&&items().includes(selS))panel(selS,true);
+}
+function panel(s,quiet){
+  const ex=S[s],pan=document.getElementById('pan');
+  pan.innerHTML=`<div class="panel"><p class="big">${esc(s)}</p><div class="tones">${ex.map((h,t)=>`<button class="tn c${t+1}" data-t="${t}" ${h?'':'disabled'}><b>${mark(s,t+1)}</b><span class="hz">${h||'—'}</span><small>${t+1}-й тон</small></button>`).join('')}</div>
+  <div class="row"><button class="btn" id="all">▶ Все тоны подряд</button></div>${ex.some(h=>!h)?'<p class="hint">«—»: в этом тоне слог почти не встречается, примера нет.</p>':''}</div>`;
+  pan.querySelectorAll('.tn').forEach(b=>b.onclick=()=>say(ex[+b.dataset.t]));
+  document.getElementById('all').onclick=()=>say(ex.filter(Boolean));
+  if(!quiet){say(ex.filter(Boolean));pan.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+let sc={ok:0,n:0};
+const scoreHtml=()=>`<div class="score"><span id="scv">Верно ${sc.ok} из ${sc.n}</span><button class="tab" id="rs" style="min-height:36px;padding:4px 12px">Сбросить</button></div>`;
+function bindScore(f){document.getElementById('rs').onclick=()=>{sc={ok:0,n:0};f()}}
+function hear(){
+  const P=pool();if(!P.length){app.innerHTML='<p>Выберите хотя бы одну гласную во вкладке «Что учу».</p>';return}
+  const q=rnd(P);const syls=[...new Set(P.map(x=>x.s))];
+  // options: same tone, different syllables (prefer close ones)
+  const near=syls.filter(s=>s!=q.s&&S[s][q.t-1]&&(s[0]==q.s[0]||s.slice(1)==q.s.slice(1)));
+  const far=syls.filter(s=>s!=q.s&&S[s][q.t-1]&&!near.includes(s));
+  const opts=shuffle([q.s,...shuffle(near).concat(shuffle(far)).slice(0,3)]);
+  let done=false;
+  app.innerHTML=`${scoreHtml()}<div class="q"><button class="play" id="pl" aria-label="Прослушать">▶</button><p class="hint">Послушайте и выберите слог. Тон: ${NAMES[q.t]}</p></div>
+  <div class="opts">${opts.map(s=>`<button class="opt c${q.t}" data-s="${s}">${mark(s,q.t)}</button>`).join('')}</div><div id="fb"></div>`;
+  bindScore(hear);pl.onclick=()=>say(q.h);say(q.h);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.s==q.s;sc.n++;if(ok)sc.ok++;stat(q.s+q.t,ok);scv.textContent=`Верно ${sc.ok} из ${sc.n}`;
+    app.querySelectorAll('.opt').forEach(x=>{if(x.dataset.s==q.s)x.classList.add('ok');else if(x==b)x.classList.add('no')});
+    fb.innerHTML=`<p class="reveal">${q.h} <span class="c${q.t}" style="font:700 28px 'Noto Sans',sans-serif">${mark(q.s,q.t)}</span></p><div class="row"><button class="btn alt" id="again">▶ Ещё раз</button><button class="btn" id="nx">Дальше</button></div>`;
+    again.onclick=()=>say(q.h);nx.onclick=hear;nx.scrollIntoView({block:'nearest',behavior:'smooth'})});
+}
+function tone(){
+  const P=pool();if(!P.length){app.innerHTML='<p>Выберите хотя бы одну гласную во вкладке «Что учу».</p>';return}
+  const q=rnd(P);let done=false;
+  app.innerHTML=`${scoreHtml()}<div class="q"><p class="read" style="font-size:48px">${esc(q.s)}</p><button class="play" id="pl" aria-label="Прослушать">▶</button><p class="hint">Какой это тон?</p></div>
+  <div class="opts">${[1,2,3,4].map(t=>`<button class="opt c${t}" data-t="${t}">${mark(q.s,t)}<br><small style="font-size:12px;font-weight:600">${t}-й тон</small></button>`).join('')}</div><div id="fb"></div>`;
+  bindScore(tone);pl.onclick=()=>say(q.h);say(q.h);
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=+b.dataset.t==q.t;sc.n++;if(ok)sc.ok++;stat(q.s+q.t,ok);scv.textContent=`Верно ${sc.ok} из ${sc.n}`;
+    app.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.t==q.t)x.classList.add('ok');else if(x==b)x.classList.add('no')});
+    fb.innerHTML=`<p class="reveal">${q.h}</p><p class="hint" style="text-align:center">${NAMES[q.t]}</p><div class="row"><button class="btn alt" id="again">▶ Ещё раз</button><button class="btn" id="nx">Дальше</button></div>`;
+    again.onclick=()=>say(q.h);nx.onclick=tone;nx.scrollIntoView({block:'nearest',behavior:'smooth'})});
+}
+function read(){
+  const P=pool();if(!P.length){app.innerHTML='<p>Выберите хотя бы одну гласную во вкладке «Что учу».</p>';return}
+  const q=rnd(P);
+  app.innerHTML=`${scoreHtml()}<p class="read c${q.t}">${mark(q.s,q.t)}</p><p class="hint" style="text-align:center">Прочитайте вслух сами, потом проверьте.</p>
+  <div id="fb"><div class="row"><button class="btn" id="chk">▶ Проверить</button></div></div>`;
+  bindScore(read);
+  chk.onclick=()=>{say(q.h);fb.innerHTML=`<p class="reveal">${q.h}</p><p class="hint" style="text-align:center">${NAMES[q.t]}</p><div class="row"><button class="btn alt" id="again">▶ Ещё раз</button></div><div class="row"><button class="btn alt" id="no" style="background:var(--badb)">Ошибся</button><button class="btn" id="yes">Сказал верно</button></div>`;
+    again.onclick=()=>say(q.h);const nx=ok=>{sc.n++;if(ok)sc.ok++;stat(q.s+q.t,ok);read()};no.onclick=()=>nx(false);yes.onclick=()=>nx(true)};
+}
+function set(){
+  const n=pool().length;
+  app.innerHTML=`<h2>Согласные</h2><div class="chips">${INI.map(i=>`<button class="chip ${cfg.ini.includes(i)?'on':''}" data-i="${i}">${i}</button>`).join('')}</div>
+  <h2>Гласные</h2><div class="chips">${FIN.map(f=>`<button class="chip ${cfg.fin.includes(f)?'on':''}" data-f="${f}">${f}</button>`).join('')}</div>
+  <h2>Гласные без согласной</h2><div class="chips"><button class="chip ${cfg.solo?'on':''}" id="so">a, o, yi, wu, er, yu</button></div>
+  <p class="hint">В упражнениях: ${items().length} слогов, ${n} вариантов со всеми тонами.</p>
+  <div class="row"><button class="btn alt" id="def">Вернуть задание: b–h и a, o, i, u, er, ü</button></div>
+  <div class="row"><button class="btn alt" id="ts">▶ Проверить звук (妈 mā)</button></div>`;
+  const tg=(arr,v)=>arr.includes(v)?arr.filter(x=>x!=v):arr.concat(v);
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{cfg.ini=INI.filter(i=>tg(cfg.ini,b.dataset.i).includes(i));save();nav('set')});
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{cfg.fin=FIN.filter(f=>tg(cfg.fin,b.dataset.f).includes(f));save();nav('set')});
+  so.onclick=()=>{cfg.solo=!cfg.solo;save();nav('set')};
+  def.onclick=()=>{cfg.ini=INI.slice();cfg.fin=FIN.slice();cfg.solo=true;save();nav('set')};
+  ts.onclick=()=>say('妈');
+}
+nav('chart');
+}
+</script>
+</body>
+</html>
