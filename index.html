@@ -3,81 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Пиньинь: b–h</title>
+<meta name="theme-color" content="#c8321f">
+<title>Пиньинь: тренажёр</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm daily drill, like a teacher's practice sheet
-   IDEA: the pinyin wall chart printed on rice paper, with a red seal stamp
-   PICTURE: the chart itself — initials down, finals across, tones in four colours
-   COLOUR and TYPE: rice paper + ink + vermilion seal; tone colours 1 red, 2 amber, 3 green, 4 blue; Noto Sans for pinyin marks, Noto Serif SC for characters
-   LAYOUT: one column, tabs on top, chart fits a 360px phone without sideways scroll */
-:root{color-scheme:light;--bg:#f7f3ea;--card:#fffdf8;--ink:#1d1a17;--mute:#6f685d;--line:#e3dccd;--red:#c8321f;--t1:#d0342c;--t2:#d98a07;--t3:#22914a;--t4:#2d67cf;--okb:#e5f3ea;--badb:#fbe8e4}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171512;--card:#211e1a;--ink:#f1ece2;--mute:#a59d90;--line:#36312b;--t1:#ff6b60;--t2:#f2b03d;--t3:#4cc27a;--t4:#6f9cff;--okb:#15301f;--badb:#3a1814}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#171512;--card:#211e1a;--ink:#f1ece2;--mute:#a59d90;--line:#36312b;--t1:#ff6b60;--t2:#f2b03d;--t3:#4cc27a;--t4:#6f9cff;--okb:#15301f;--badb:#3a1814}
+/* VOICE: calm daily drill, like a teacher's practice book
+   IDEA: a pinyin workbook on rice paper, lessons stamped with a red seal when passed
+   PICTURE: the pinyin chart itself, coloured by how well you know each syllable
+   COLOUR and TYPE: rice paper + ink + vermilion seal; tones 1 red, 2 amber, 3 green, 4 blue; Noto Sans for pinyin, Noto Serif SC for characters
+   LAYOUT: one column, menu cards, big tap targets; chart fits a 360px phone */
+:root{color-scheme:light;--bg:#f7f3ea;--card:#fffdf8;--ink:#1d1a17;--mute:#6f685d;--line:#e3dccd;--red:#c8321f;--t1:#d0342c;--t2:#d98a07;--t3:#22914a;--t4:#2d67cf;--okb:#e5f3ea;--badb:#fbe8e4;--mid:#fbf0d2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171512;--card:#211e1a;--ink:#f1ece2;--mute:#a59d90;--line:#36312b;--t1:#ff6b60;--t2:#f2b03d;--t3:#4cc27a;--t4:#6f9cff;--okb:#15301f;--badb:#3a1814;--mid:#3a3015}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171512;--card:#211e1a;--ink:#f1ece2;--mute:#a59d90;--line:#36312b;--t1:#ff6b60;--t2:#f2b03d;--t3:#4cc27a;--t4:#6f9cff;--okb:#15301f;--badb:#3a1814;--mid:#3a3015}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:720px;margin:0 auto;padding:14px max(4vw,12px) 140px}
-header{display:flex;align-items:center;gap:12px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:14px max(4vw,12px) 120px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .seal{flex:none;width:46px;height:46px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font:700 26px "Noto Serif SC",serif}
-h1{font-size:24px;line-height:1.1;margin:0}
+h1{font-size:24px;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:18px;margin:24px 0 8px}
 .sub{color:var(--mute);font-size:14px;margin:2px 0 0}
-.tabs{display:flex;gap:6px;margin:16px 0;overflow-x:auto;padding-bottom:2px}
-.tab{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:44px;font-weight:600;font-size:15px}
-.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.warn{background:var(--badb);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:12px}
+.back{border:0;background:none;font-weight:700;min-height:44px;padding:0 10px 0 0;color:var(--red)}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:6px}.top .sp{flex:1;text-align:right;color:var(--mute);font-size:14px}
+.hero{background:var(--red);color:#fff;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;margin-top:10px;border:0;width:100%;text-align:left}
+.hero b{display:block;font-size:20px}.hero span{opacity:.9;font-size:14px}.hero .go{margin-left:auto;font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:left;min-height:84px;width:100%}
+.card b{display:block;font-size:16px}.card small{display:block;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.35}
+.card:disabled{opacity:.45}
+.lesson{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left}
+.lesson .n{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:700;border:2px solid var(--line)}
+.lesson.done .n{background:var(--red);border-color:var(--red);color:#fff;font-family:"Noto Serif SC",serif}
+.lesson b{display:block}.lesson small{color:var(--mute);font-size:13px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--mute)}.stats b{color:var(--ink);font-size:20px;display:block;line-height:1.2}
 table.ch{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
-.ch th{font-weight:700;font-size:15px;color:var(--mute);padding:4px 0}
-.ch th.fin{color:var(--red);font-size:17px}
-.ch td{padding:0}
+.ch th{font-weight:700;font-size:15px;color:var(--mute);padding:4px 0}.ch th.fin{color:var(--red);font-size:17px}.ch td{padding:0}
 .cell{width:100%;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-weight:600;font-size:clamp(13px,3.8vw,17px);padding:6px 0}
-.cell.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cell.solo{border-style:dashed}
+.cell.sel{outline:3px solid var(--ink);outline-offset:-1px}.cell.solo{border-style:dashed}
+.cell.h3{background:var(--okb);border-color:var(--t3)}.cell.h2{background:var(--mid);border-color:var(--t2)}.cell.h1{background:var(--badb);border-color:var(--t1)}
 .empty{min-height:44px;border-radius:10px;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px);opacity:.6}
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
 .panel .big{font-size:34px;font-weight:700;margin:0 0 8px}
 .tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tn{border:2px solid currentColor;background:transparent;border-radius:12px;padding:8px 2px;min-height:84px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .tn b{font-size:22px}.tn .hz{font:500 24px "Noto Serif SC",serif;color:var(--ink)}.tn small{font-size:11px;color:var(--mute)}
-.tn:disabled{opacity:.35;cursor:default}
 .c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c4{color:var(--t4)}
 .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .btn{flex:1;min-height:52px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;padding:0 16px}
 .btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
 .btn:disabled{background:var(--line);color:var(--mute)}
 .hint{color:var(--mute);font-size:14px;margin:8px 0 0}
-.q{text-align:center;padding:10px 0 4px}
-.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:34px;box-shadow:0 6px 0 #8f2214}
+.q{text-align:center;padding:6px 0 0}
+.play{width:92px;height:92px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:32px;box-shadow:0 6px 0 #8f2214}
 .play:active{transform:translateY(3px);box-shadow:0 3px 0 #8f2214}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.opt{min-height:64px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:24px;font-weight:700}
+.opt{min-height:64px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:24px;font-weight:700;line-height:1.2}
+.opt small{display:block;font-size:12px;font-weight:600}
 .opt.ok{background:var(--okb);border-color:var(--t3)}.opt.no{background:var(--badb);border-color:var(--t1)}
-.score{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:6px}
-.read{font-size:64px;font-weight:700;text-align:center;margin:10px 0 0;line-height:1.1}
-.reveal{text-align:center;font:500 40px "Noto Serif SC",serif;min-height:56px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 10px}.prog i{display:block;height:100%;background:var(--red)}
+.read{font-size:64px;font-weight:700;text-align:center;margin:6px 0 0;line-height:1.1}
+.reveal{text-align:center;font:500 38px "Noto Serif SC",serif;min-height:52px;margin:12px 0 0}
+.verdict{text-align:center;font-weight:700;margin:6px 0 0}.verdict.ok{color:var(--t3)}.verdict.no{color:var(--t1)}
+.dict{display:flex;gap:8px;margin-top:16px}
+.dict input{flex:1;font-size:24px;font-weight:700;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:56px;text-align:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-width:48px;min-height:44px;font-weight:700;font-size:16px;padding:0 10px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-h2{font-size:18px;margin:22px 0 4px}
-.note{font-size:13px;color:var(--mute);margin-top:22px}
+.res{text-align:center;padding:18px 0}.res .big{font-size:56px;font-weight:700;line-height:1}
+.stamp{display:inline-grid;place-items:center;width:84px;height:84px;border:4px solid var(--red);color:var(--red);border-radius:12px;font:700 40px "Noto Serif SC",serif;transform:rotate(-8deg);margin-bottom:10px}
+table.cf{border-collapse:collapse;width:100%;font-size:14px}.cf th,.cf td{border:1px solid var(--line);padding:8px 4px;text-align:center}.cf td.d{font-weight:700}
+.wl{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.anim{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><div class="seal">拼</div><div><h1>Пиньинь</h1><p class="sub" id="sub">Гласные a, o, i, u, er, ü</p></div></header>
-<nav class="tabs" id="tabs"></nav>
-<div id="warn"></div>
-<main id="app"></main>
-<p class="note">Озвучка — китайский голос вашего телефона, а не записи с haohan.ru. Таблица слогов — как на haohan.ru/pinyinchart. Прогресс и настройки хранятся в этом браузере.</p>
-</div>
+<div class="wrap"><main id="app"></main>
+<p class="note">Озвучка — записи диктора из открытого проекта <a href="https://github.com/hugolpz/audio-cmn">audio-cmn</a> (Chen Wang, CC BY-SA). Раскладка таблицы — как на haohan.ru/pinyinchart. Прогресс хранится в этом браузере.</p></div>
 <script>
 {
 const INI=['b','p','m','f','d','t','n','l','g','k','h'];
 const FIN=['a','o','i','u','er','ü'];
-// slog -> examples for tones 1..4 ('' = no common syllable/example)
-const S={
- 'a':['阿','','',''],'o':['噢','','',''],'yi':['衣','姨','以','意'],'wu':['屋','无','五','物'],'er':['','儿','耳','二'],'yu':['迂','鱼','雨','玉'],
+const S={'a':['阿','','',''],'o':['噢','','',''],'yi':['衣','姨','以','意'],'wu':['屋','无','五','物'],'er':['','儿','耳','二'],'yu':['迂','鱼','雨','玉'],
  'ba':['八','拔','把','爸'],'pa':['趴','爬','','怕'],'ma':['妈','麻','马','骂'],'fa':['发','罚','法',''],'da':['搭','达','打','大'],'ta':['他','','塔','踏'],'na':['','拿','哪','那'],'la':['拉','','喇','辣'],'ga':['嘎','','',''],'ka':['咖','','卡',''],'ha':['哈','','',''],
  'bo':['波','博','跛',''],'po':['坡','婆','叵','破'],'mo':['摸','魔','','末'],'fo':['','佛','',''],
  'bi':['逼','鼻','笔','必'],'pi':['批','皮','匹','屁'],'mi':['眯','迷','米','密'],'di':['低','敌','底','地'],'ti':['梯','题','体','替'],'ni':['妮','泥','你','腻'],'li':['','离','里','力'],
@@ -87,105 +98,235 @@ const SOLO={a:'a',o:'o',i:'yi',u:'wu',er:'er','ü':'yu'};
 const syl=(ini,fin)=>{if(!ini)return SOLO[fin];if(fin=='er')return null;const s=ini+fin;return S[s]?s:null};
 const MK={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};
 function mark(s,t){const v=s=='er'?'e':s.endsWith('ü')?'ü':s.slice(-1);const i=s.lastIndexOf(v);return s.slice(0,i)+MK[v][t-1]+s.slice(i+1)}
-const NAMES=['','1-й тон — ровный высокий','2-й — восходящий','3-й — нисходяще-восходящий','4-й — резкий нисходящий'];
+const TN=['','ровный высокий','восходящий','нисходяще-восходящий','резкий нисходящий'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const app=document.getElementById('app'),tabs=document.getElementById('tabs'),warn=document.getElementById('warn');
-// settings
-const KEY='pinyin-bh-v1';let cfg={ini:INI.slice(),fin:FIN.slice(),solo:true,st:{}};
-try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}};
-function items(){const out=[];for(const f of FIN){if(!cfg.fin.includes(f))continue;if(cfg.solo)out.push(SOLO[f]);for(const i of INI){if(!cfg.ini.includes(i))continue;const s=syl(i,f);if(s)out.push(s)}}return out}
-function pool(){const out=[];for(const s of items())S[s].forEach((h,t)=>{if(h)out.push({s,t:t+1,h})});return out}
-// speech
-let voice=null;
-let warnOk=false;function pickVoice(){const v=(speechSynthesis.getVoices?speechSynthesis.getVoices():[]).filter(v=>/^zh|cmn/i.test(v.lang));voice=v.find(v=>/zh[-_]CN/i.test(v.lang))||v.find(v=>!/HK|yue/i.test(v.lang))||v[0]||null;
-  warn.innerHTML=(voice||!warnOk)?'':'<div class="warn">Не нашёл китайский голос на этом устройстве. Если звука нет: установите китайский (мандарин) голос в настройках телефона — «Озвучивание»/«Синтез речи» — и обновите страницу.</div>'}
-const hasTTS='speechSynthesis' in window;
-if(hasTTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(()=>{warnOk=true;pickVoice()},1500)}else warn.innerHTML='<div class="warn">Этот браузер не умеет озвучивать текст. Откройте страницу в Chrome или Safari.</div>';
-function say(list){if(!hasTTS)return;try{speechSynthesis.cancel();for(const h of [].concat(list)){const u=new SpeechSynthesisUtterance(h);u.lang='zh-CN';if(voice)u.voice=voice;u.rate=.7;speechSynthesis.speak(u)}}catch(e){}}
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function stat(k,ok){const s=cfg.st[k]||[0,0];s[ok?0:1]++;cfg.st[k]=s;save()}
-// views
-const VIEWS=[['chart','Таблица'],['hear','Узнай слог'],['tone','Узнай тон'],['read','Прочитай'],['set','Что учу']];
-let cur='chart';
-function nav(v){cur=v;tabs.innerHTML=VIEWS.map(([k,n])=>`<button class="tab ${k==v?'on':''}" data-v="${k}">${n}</button>`).join('');tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>nav(b.dataset.v));
-  document.getElementById('sub').textContent='Согласные: '+cfg.ini.join(' ')+' · гласные: '+cfg.fin.join(', ');
-  ({chart,hear,tone,read,set})[v]();}
-let selS=null;
-function chart(){
-  const fins=FIN.filter(f=>cfg.fin.includes(f)),inis=INI.filter(i=>cfg.ini.includes(i));
-  const rows=[[null,'отдельно'],...inis.map(i=>[i,i])];
-  app.innerHTML=`<table class="ch"><thead><tr><th style="width:15%"></th>${fins.map(f=>`<th class="fin">${f}</th>`).join('')}</tr></thead><tbody>
-  ${rows.map(([i,lab])=>`<tr><th>${i?esc(lab):'—'}</th>${fins.map(f=>{const s=syl(i,f);return `<td>${s?`<button class="cell ${i?'':'solo'} ${s==selS?'sel':''}" data-s="${s}">${esc(s)}</button>`:'<div class="empty"></div>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>
-  <p class="hint">Строка «—» — гласная без согласной (пишется yi, wu, yu). Пустые клетки — таких слогов нет. Нажмите слог.</p>
-  <div id="pan"></div>`;
-  app.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{selS=b.dataset.s;app.querySelectorAll('.cell').forEach(x=>x.classList.toggle('sel',x==b));panel(selS)});
-  if(selS&&items().includes(selS))panel(selS,true);
+const app=document.getElementById('app');
+
+// ---------- storage ----------
+const KEY='pinyin-course-v1';
+let D={st:{},cf:{},done:{},days:[],ini:INI.slice(),fin:FIN.slice(),solo:true};
+try{Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+function record(s,t,ok,picked){const k=s+t;const x=D.st[k]||[0,0];x[ok?0:1]++;D.st[k]=x;
+  if(picked){const c=D.cf[t]||[0,0,0,0,0];c[picked]++;D.cf[t]=c}
+  const d=today();if(!D.days.includes(d))D.days=D.days.concat(d).slice(-120);save()}
+function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(D.days.includes(k)){n++;d.setDate(d.getDate()-1)}else if(n==0&&k==today()){d.setDate(d.getDate()-1)}else break}return n}
+const acc=k=>{const x=D.st[k];return x?x[0]/(x[0]+x[1]):null};
+
+// ---------- syllable sets ----------
+function sylls(inis,fins,solo){const out=[];for(const f of fins){if(solo)out.push(SOLO[f]);for(const i of inis){const s=syl(i,f);if(s)out.push(s)}}return [...new Set(out)]}
+const mine=()=>sylls(INI.filter(i=>D.ini.includes(i)),FIN.filter(f=>D.fin.includes(f)),D.solo);
+const items=(ss,tones=[1,2,3,4])=>ss.flatMap(s=>tones.map(t=>({s,t,h:S[s][t-1]})));
+function weighted(list){const w=list.map(q=>{const x=D.st[q.s+q.t];return x?1+4*x[1]/(x[0]+x[1]):2});let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<list.length;i++){r-=w[i];if(r<=0)return list[i]}return list[list.length-1]}
+const weak=()=>items(mine()).filter(q=>{const x=D.st[q.s+q.t];return x&&x[1]>0&&x[1]/(x[0]+x[1])>=.25});
+
+// ---------- lessons ----------
+const L=[
+ {id:'v',t:'Гласные a, o, i, u, er, ü',d:'Как звучат гласные сами по себе: a, o, yi, wu, er, yu',ss:()=>sylls([],FIN,true),types:['syl','tone']},
+ {id:'tones',t:'Четыре тона',d:'mā má mǎ mà — учимся слышать тон',ss:()=>['ma','ba','yi','wu','da','mi'],types:['tone']},
+ {id:'bpmf',t:'Согласные b, p, m, f',d:'ba po mi fu… и пары b/p',ss:()=>sylls(['b','p','m','f'],FIN,false),types:['syl','tone','pair']},
+ {id:'dtnl',t:'Согласные d, t, n, l',d:'da ti nü lu… и пары d/t, n/l',ss:()=>sylls(['d','t','n','l'],FIN,false),types:['syl','tone','pair']},
+ {id:'gkh',t:'Согласные g, k, h',d:'ga ku hu… и пара g/k',ss:()=>sylls(['g','k','h'],FIN,false),types:['syl','tone','pair']},
+ {id:'ii',t:'i, u или ü?',d:'ni — nu — nü, li — lu — lü',ss:()=>['ni','nu','nü','li','lu','lü','yi','wu','yu'],types:['pair','syl']},
+ {id:'all',t:'Итог: всё задание',d:'Все слоги b–h со всеми тонами + диктант',ss:()=>sylls(INI,FIN,true),types:['syl','tone','pair','dict']}];
+const nextLesson=()=>L.find(l=>!(D.done[l.id]>=8))||null;
+
+// ---------- audio ----------
+const AUDDATA=window.AUDDATA||{};
+const aname=(s,t)=>'cmn-'+s.replace('ü','v')+t+'.mp3';
+const aurl=(s,t)=>AUDDATA[aname(s,t)]||('audio/'+aname(s,t));
+const player=new Audio();let queue=[],qt=null;
+function playSeq(list){queue=list.slice();clearTimeout(qt);try{player.pause()}catch(e){}nextA()}
+function nextA(){const it=queue.shift();if(!it)return;player.onended=()=>{qt=setTimeout(nextA,350)};
+  player.onerror=()=>{const h=S[it[0]][it[1]-1];if(h&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(h);u.lang='zh-CN';speechSynthesis.speak(u)}catch(e){}}qt=setTimeout(nextA,900)};
+  player.src=aurl(it[0],it[1]);const p=player.play();if(p&&p.catch)p.catch(()=>{})}
+const play=(s,t)=>playSeq([[s,t]]);
+
+// ---------- navigation ----------
+const bar=(back,right)=>`<div class="top"><button class="back" id="bk">← ${esc(back)}</button><span class="sp">${right||''}</span></div>`;
+function onBack(f){const b=document.getElementById('bk');if(b)b.onclick=f}
+
+function home(){
+  const nl=nextLesson(),ss=mine(),it=items(ss),seen=it.filter(q=>D.st[q.s+q.t]).length,good=it.filter(q=>acc(q.s+q.t)>=.8).length,w=weak().length;
+  app.innerHTML=`<header><div class="seal">拼</div><div><h1>Пиньинь</h1><p class="sub">Согласные ${esc(D.ini.join(' '))} · гласные ${esc(D.fin.join(', '))}</p></div></header>
+  <div class="stats"><span><b>${good}</b>знаю</span><span><b>${seen}</b>из ${it.length} слышал</span><span><b>${streak()}</b>дней подряд</span></div>
+  <button class="hero anim" id="cont">${nl?`<div><span>Продолжить · урок ${L.indexOf(nl)+1} из ${L.length}</span><b>${esc(nl.t)}</b></div>`:`<div><span>Все уроки пройдены</span><b>Ежедневная тренировка</b></div>`}<span class="go">→</span></button>
+  <h2>Учиться</h2>
+  <div class="grid">
+   <button class="card" id="mL"><b>Уроки</b><small>${Object.values(D.done).filter(v=>v>=8).length} из ${L.length} пройдено</small></button>
+   <button class="card" id="mC"><b>Таблица слогов</b><small>нажми и слушай все тоны</small></button>
+  </div>
+  <h2>Упражнения</h2>
+  <div class="grid">
+   <button class="card" data-x="syl"><b>Узнай слог</b><small>слушаешь — выбираешь из 4</small></button>
+   <button class="card" data-x="tone"><b>Узнай тон</b><small>какой из 4 тонов прозвучал</small></button>
+   <button class="card" data-x="pair"><b>Похожие звуки</b><small>b/p, d/t, g/k, n/l, i/u/ü</small></button>
+   <button class="card" data-x="dict"><b>Диктант</b><small>слушаешь — пишешь слог и тон</small></button>
+   <button class="card" data-x="read"><b>Прочитай вслух</b><small>читаешь сам, потом сверяешь</small></button>
+   <button class="card" data-x="mix"><b>Смешанная тренировка</b><small>всё вперемешку, 20 вопросов</small></button>
+  </div>
+  <h2>Мой прогресс</h2>
+  <div class="grid">
+   <button class="card" id="mW" ${w?'':'disabled'}><b>Работа над ошибками</b><small>${w?w+' слогов с ошибками':'ошибок пока нет'}</small></button>
+   <button class="card" id="mP"><b>Статистика</b><small>карта слогов, путаница тонов</small></button>
+   <button class="card" id="mS"><b>Что учу</b><small>выбрать согласные и гласные</small></button>
+  </div>`;
+  cont.onclick=()=>nl?lesson(nl):session({title:'Ежедневная тренировка',pool:items(mine()),types:['syl','tone','pair','dict'],count:20,back:home});
+  mL.onclick=lessons;mC.onclick=()=>chart(home);mP.onclick=progress;mS.onclick=settings;
+  mW.onclick=()=>session({title:'Работа над ошибками',pool:weak(),types:['syl','tone','pair'],count:Math.min(20,Math.max(10,w*2)),back:home});
+  const NM={syl:'Узнай слог',tone:'Узнай тон',pair:'Похожие звуки',dict:'Диктант',read:'Прочитай вслух',mix:'Смешанная тренировка'};
+  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x;session({title:NM[x],pool:items(mine()),types:x=='mix'?['syl','tone','pair','dict']:[x],count:x=='mix'?20:null,back:home})});
+  scrollTo(0,0);
+}
+function lessons(){
+  app.innerHTML=bar('Меню')+`<h1>Уроки</h1><p class="hint">Каждый урок: послушать → потренироваться → проверка из 10 вопросов. 8 из 10 — урок пройден, ставится печать.</p><div style="margin-top:14px">
+  ${L.map((l,i)=>{const b=D.done[l.id];return `<button class="lesson ${b>=8?'done':''}" data-l="${i}"><span class="n">${b>=8?'好':i+1}</span><span><b>${esc(l.t)}</b><small>${esc(l.d)}${b!=null?` · лучший результат ${b}/10`:''}</small></span></button>`}).join('')}</div>`;
+  onBack(home);app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lesson(L[+b.dataset.l]));scrollTo(0,0);
+}
+function lesson(l){
+  const ss=l.ss(),b=D.done[l.id];
+  app.innerHTML=bar('Уроки',b!=null?`лучший: ${b}/10`:'')+`<h1>${esc(l.t)}</h1><p class="hint">${esc(l.d)}</p>
+  <h2>1. Послушай</h2><p class="hint">Нажми слог — прозвучат все 4 тона.</p>
+  <div class="chips">${ss.map(s=>`<button class="chip" data-s="${s}">${esc(s)}</button>`).join('')}</div><div id="pan"></div>
+  <h2>2. Потренируйся</h2><p class="hint">Без счёта, сколько хочешь. Ответ видно сразу.</p>
+  <div class="row" style="margin-top:6px"><button class="btn alt" id="tr">Тренировка</button></div>
+  <h2>3. Проверка</h2><p class="hint">10 вопросов. Нужно 8 правильных.</p>
+  <div class="row" style="margin-top:6px"><button class="btn red" id="ex">Начать проверку</button></div>`;
+  onBack(lessons);
+  app.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{app.querySelectorAll('[data-s]').forEach(y=>y.classList.toggle('on',y==x));panel(x.dataset.s)});
+  const pool=items(ss);
+  tr.onclick=()=>session({title:l.t,pool,types:l.types,count:null,back:()=>lesson(l)});
+  ex.onclick=()=>session({title:'Проверка: '+l.t,pool,types:l.types,count:10,back:()=>lesson(l),onDone:ok=>{D.done[l.id]=Math.max(D.done[l.id]||0,ok);save()},lessonEnd:true});
+  scrollTo(0,0);
 }
 function panel(s,quiet){
   const ex=S[s],pan=document.getElementById('pan');
-  pan.innerHTML=`<div class="panel"><p class="big">${esc(s)}</p><div class="tones">${ex.map((h,t)=>`<button class="tn c${t+1}" data-t="${t}" ${h?'':'disabled'}><b>${mark(s,t+1)}</b><span class="hz">${h||'—'}</span><small>${t+1}-й тон</small></button>`).join('')}</div>
-  <div class="row"><button class="btn" id="all">▶ Все тоны подряд</button></div>${ex.some(h=>!h)?'<p class="hint">«—»: в этом тоне слог почти не встречается, примера нет.</p>':''}</div>`;
-  pan.querySelectorAll('.tn').forEach(b=>b.onclick=()=>say(ex[+b.dataset.t]));
-  document.getElementById('all').onclick=()=>say(ex.filter(Boolean));
-  if(!quiet){say(ex.filter(Boolean));pan.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  pan.innerHTML=`<div class="panel anim"><p class="big">${esc(s)}</p><div class="tones">${ex.map((h,t)=>`<button class="tn c${t+1}" data-t="${t+1}"><b>${mark(s,t+1)}</b><span class="hz">${h||'·'}</span><small>${t+1}-й тон</small></button>`).join('')}</div>
+  <div class="row"><button class="btn" id="all">▶ Все тоны подряд</button></div></div>`;
+  const four=[1,2,3,4].map(t=>[s,t]);
+  pan.querySelectorAll('.tn').forEach(b=>b.onclick=()=>play(s,+b.dataset.t));
+  document.getElementById('all').onclick=()=>playSeq(four);
+  if(!quiet){playSeq(four);pan.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
-let sc={ok:0,n:0};
-const scoreHtml=()=>`<div class="score"><span id="scv">Верно ${sc.ok} из ${sc.n}</span><button class="tab" id="rs" style="min-height:36px;padding:4px 12px">Сбросить</button></div>`;
-function bindScore(f){document.getElementById('rs').onclick=()=>{sc={ok:0,n:0};f()}}
-function hear(){
-  const P=pool();if(!P.length){app.innerHTML='<p>Выберите хотя бы одну гласную во вкладке «Что учу».</p>';return}
-  const q=rnd(P);const syls=[...new Set(P.map(x=>x.s))];
-  // options: same tone, different syllables (prefer close ones)
-  const near=syls.filter(s=>s!=q.s&&S[s][q.t-1]&&(s[0]==q.s[0]||s.slice(1)==q.s.slice(1)));
-  const far=syls.filter(s=>s!=q.s&&S[s][q.t-1]&&!near.includes(s));
-  const opts=shuffle([q.s,...shuffle(near).concat(shuffle(far)).slice(0,3)]);
-  let done=false;
-  app.innerHTML=`${scoreHtml()}<div class="q"><button class="play" id="pl" aria-label="Прослушать">▶</button><p class="hint">Послушайте и выберите слог. Тон: ${NAMES[q.t]}</p></div>
-  <div class="opts">${opts.map(s=>`<button class="opt c${q.t}" data-s="${s}">${mark(s,q.t)}</button>`).join('')}</div><div id="fb"></div>`;
-  bindScore(hear);pl.onclick=()=>say(q.h);say(q.h);
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.s==q.s;sc.n++;if(ok)sc.ok++;stat(q.s+q.t,ok);scv.textContent=`Верно ${sc.ok} из ${sc.n}`;
-    app.querySelectorAll('.opt').forEach(x=>{if(x.dataset.s==q.s)x.classList.add('ok');else if(x==b)x.classList.add('no')});
-    fb.innerHTML=`<p class="reveal">${q.h} <span class="c${q.t}" style="font:700 28px 'Noto Sans',sans-serif">${mark(q.s,q.t)}</span></p><div class="row"><button class="btn alt" id="again">▶ Ещё раз</button><button class="btn" id="nx">Дальше</button></div>`;
-    again.onclick=()=>say(q.h);nx.onclick=hear;nx.scrollIntoView({block:'nearest',behavior:'smooth'})});
+function chartTable(heat){
+  const fins=FIN,rows=[[null,'—'],...INI.map(i=>[i,i])];
+  const cls=s=>{if(!heat)return '';const a=[1,2,3,4].map(t=>acc(s+t)).filter(x=>x!=null);if(!a.length)return '';const m=a.reduce((x,y)=>x+y,0)/a.length;return m>=.8?'h3':m>=.5?'h2':'h1'};
+  return `<table class="ch"><thead><tr><th style="width:14%"></th>${fins.map(f=>`<th class="fin">${f}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(([i,lab])=>`<tr><th>${esc(lab)}</th>${fins.map(f=>{const s=syl(i,f);return `<td>${s?`<button class="cell ${i?'':'solo'} ${cls(s)}" data-c="${s}">${esc(s)}</button>`:'<div class="empty"></div>'}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
 }
-function tone(){
-  const P=pool();if(!P.length){app.innerHTML='<p>Выберите хотя бы одну гласную во вкладке «Что учу».</p>';return}
-  const q=rnd(P);let done=false;
-  app.innerHTML=`${scoreHtml()}<div class="q"><p class="read" style="font-size:48px">${esc(q.s)}</p><button class="play" id="pl" aria-label="Прослушать">▶</button><p class="hint">Какой это тон?</p></div>
-  <div class="opts">${[1,2,3,4].map(t=>`<button class="opt c${t}" data-t="${t}">${mark(q.s,t)}<br><small style="font-size:12px;font-weight:600">${t}-й тон</small></button>`).join('')}</div><div id="fb"></div>`;
-  bindScore(tone);pl.onclick=()=>say(q.h);say(q.h);
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=+b.dataset.t==q.t;sc.n++;if(ok)sc.ok++;stat(q.s+q.t,ok);scv.textContent=`Верно ${sc.ok} из ${sc.n}`;
-    app.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.t==q.t)x.classList.add('ok');else if(x==b)x.classList.add('no')});
-    fb.innerHTML=`<p class="reveal">${q.h}</p><p class="hint" style="text-align:center">${NAMES[q.t]}</p><div class="row"><button class="btn alt" id="again">▶ Ещё раз</button><button class="btn" id="nx">Дальше</button></div>`;
-    again.onclick=()=>say(q.h);nx.onclick=tone;nx.scrollIntoView({block:'nearest',behavior:'smooth'})});
+function chart(back){
+  app.innerHTML=bar('Меню')+`<h1>Таблица слогов</h1>${chartTable(false)}<p class="hint">Строка «—» — гласная без согласной (yi, wu, yu). Пустые клетки — таких слогов нет.</p><div id="pan"></div>`;
+  onBack(back);
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{app.querySelectorAll('.cell').forEach(x=>x.classList.toggle('sel',x==b));panel(b.dataset.c)});
+  scrollTo(0,0);
 }
-function read(){
-  const P=pool();if(!P.length){app.innerHTML='<p>Выберите хотя бы одну гласную во вкладке «Что учу».</p>';return}
-  const q=rnd(P);
-  app.innerHTML=`${scoreHtml()}<p class="read c${q.t}">${mark(q.s,q.t)}</p><p class="hint" style="text-align:center">Прочитайте вслух сами, потом проверьте.</p>
-  <div id="fb"><div class="row"><button class="btn" id="chk">▶ Проверить</button></div></div>`;
-  bindScore(read);
-  chk.onclick=()=>{say(q.h);fb.innerHTML=`<p class="reveal">${q.h}</p><p class="hint" style="text-align:center">${NAMES[q.t]}</p><div class="row"><button class="btn alt" id="again">▶ Ещё раз</button></div><div class="row"><button class="btn alt" id="no" style="background:var(--badb)">Ошибся</button><button class="btn" id="yes">Сказал верно</button></div>`;
-    again.onclick=()=>say(q.h);const nx=ok=>{sc.n++;if(ok)sc.ok++;stat(q.s+q.t,ok);read()};no.onclick=()=>nx(false);yes.onclick=()=>nx(true)};
+
+// ---------- exercise engine ----------
+const PAIRS=[['b','p'],['d','t'],['g','k'],['n','l'],['f','h'],['p','f'],['m','n']];
+const FPAIRS=[['i','ü'],['u','ü'],['i','u'],['o','u'],['a','o']];
+function partner(s){const out=[];const ini=INI.find(i=>s.startsWith(i)&&s.length>i.length),fin=ini?s.slice(ini.length):null;
+  if(!ini)return out;
+  for(const[a,b]of PAIRS){const o=ini==a?b:ini==b?a:null;if(o&&syl(o,fin))out.push(o+fin)}
+  for(const[a,b]of FPAIRS){const o=fin==a?b:fin==b?a:null;if(o&&syl(ini,o))out.push(syl(ini,o))}
+  return out}
+function makeQ(type,pool){
+  const q=Object.assign({},weighted(pool));
+  if(type=='pair'){const p=partner(q.s);if(!p.length)type='syl';else{q.opts=shuffle([q.s,rnd(p)])}}
+  if(type=='syl'){const all=[...new Set(pool.map(x=>x.s))].concat(Object.keys(S));const cand=[...new Set(all)].filter(s=>s!=q.s);
+    const near=cand.filter(s=>partner(q.s).includes(s)||s[0]==q.s[0]||s.slice(1)==q.s.slice(1));
+    q.opts=shuffle([q.s,...shuffle(near).slice(0,3)]);while(q.opts.length<4){const x=rnd(cand);if(!q.opts.includes(x))q.opts.push(x)}q.opts=shuffle(q.opts)}
+  q.type=type;return q}
+function norm(v){v=v.trim().toLowerCase().replace(/u:|v/g,'ü');let t=0;
+  for(const[k,m]of Object.entries(MK))for(let i=0;i<4;i++)if(v.includes(m[i])){v=v.replace(m[i],k);t=i+1}
+  const d=v.match(/([1-4])$/);if(d){t=+d[1];v=v.slice(0,-1)}return{s:v,t}}
+function session(o){
+  let n=0,ok=0;const wrong=[];
+  const total=o.count;
+  const ask=()=>{
+    if(total&&n>=total)return finish();
+    const q=makeQ(rnd(o.types),o.pool);let done=false;
+    const head=bar(o.back==home?'Меню':'Назад',total?`${n+1} из ${total}`:`верно ${ok} из ${n}`)+`<h1 style="font-size:20px">${esc(o.title)}</h1>${total?`<div class="prog"><i style="width:${n/total*100}%"></i></div>`:''}`;
+    const answer=(good,picked)=>{if(done)return;done=true;n++;if(good)ok++;else wrong.push(q);record(q.s,q.t,good,q.type=='tone'?picked:0);
+      const fb=document.getElementById('fb');
+      fb.innerHTML=`<p class="verdict ${good?'ok':'no'}">${good?'Верно':'Неверно'}</p><p class="reveal">${q.h?esc(q.h)+' ':''}<span class="c${q.t}" style="font:700 30px 'Noto Sans',sans-serif">${mark(q.s,q.t)}</span></p><p class="hint" style="text-align:center">${q.t}-й тон — ${TN[q.t]}</p>
+      <div class="row"><button class="btn alt" id="ag">▶ Ещё раз</button><button class="btn" id="nx">${total&&n>=total?'Результат':'Дальше'}</button></div>`;
+      ag.onclick=()=>play(q.s,q.t);nx.onclick=ask;if(!good)play(q.s,q.t);nx.scrollIntoView({block:'nearest',behavior:'smooth'})};
+    let body='';
+    if(q.type=='syl'||q.type=='pair')body=`<div class="q"><button class="play" id="pl">▶</button><p class="hint">${q.type=='pair'?'Какой из двух похожих слогов?':'Какой слог прозвучал?'}</p></div>
+      <div class="opts">${q.opts.map(s=>`<button class="opt c${q.t}" data-s="${s}">${mark(s,q.t)}</button>`).join('')}</div>`;
+    if(q.type=='tone')body=`<div class="q"><p class="read" style="font-size:44px">${esc(q.s)}</p><button class="play" id="pl">▶</button><p class="hint">Какой тон?</p></div>
+      <div class="opts">${[1,2,3,4].map(t=>`<button class="opt c${t}" data-t="${t}">${mark(q.s,t)}<small>${t}-й тон</small></button>`).join('')}</div>`;
+    if(q.type=='dict')body=`<div class="q"><button class="play" id="pl">▶</button><p class="hint">Напиши слог латиницей и нажми тон. ü можно писать как v.</p></div>
+      <div class="dict"><input id="di" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="например ma"></div>
+      <div class="opts" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[1,2,3,4].map(t=>`<button class="opt c${t}" data-d="${t}" style="font-size:18px">${t}<small>${['ˉ','ˊ','ˇ','ˋ'][t-1]}</small></button>`).join('')}</div>`;
+    if(q.type=='read')body=`<p class="read c${q.t}">${mark(q.s,q.t)}</p><p class="hint" style="text-align:center">Прочитай вслух, потом проверь.</p><div class="row"><button class="btn" id="ck">▶ Проверить</button></div>`;
+    app.innerHTML=head+`<div class="anim">${body}</div><div id="fb"></div>`;
+    onBack(()=>{if(total&&n)finish();else o.back()});
+    const pl=document.getElementById('pl');if(pl){pl.onclick=()=>play(q.s,q.t);play(q.s,q.t)}
+    app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const good=b.dataset.s==q.s;app.querySelectorAll('[data-s]').forEach(x=>{if(x.dataset.s==q.s)x.classList.add('ok');else if(x==b&&!good)x.classList.add('no')});answer(good)});
+    app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const p=+b.dataset.t,good=p==q.t;app.querySelectorAll('[data-t]').forEach(x=>{if(+x.dataset.t==q.t)x.classList.add('ok');else if(x==b&&!good)x.classList.add('no')});answer(good,p)});
+    app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const v=norm(di.value+b.dataset.d);const good=v.s==q.s&&v.t==q.t;di.disabled=true;di.style.borderColor=good?'var(--t3)':'var(--t1)';answer(good)});
+    const ck=document.getElementById('ck');if(ck)ck.onclick=()=>{play(q.s,q.t);ck.parentNode.outerHTML=`<p class="reveal">${q.h||''}</p><div class="row"><button class="btn alt" id="ag2">▶ Ещё раз</button></div><div class="row"><button class="btn alt" id="no" style="background:var(--badb)">Ошибся</button><button class="btn" id="ys">Сказал верно</button></div>`;
+      ag2.onclick=()=>play(q.s,q.t);const f=g=>{n++;if(g)ok++;else wrong.push(q);record(q.s,q.t,g);ask()};no.onclick=()=>f(false);ys.onclick=()=>f(true)};
+    scrollTo(0,0);
+  };
+  const finish=()=>{
+    if(o.onDone)o.onDone(ok);
+    const pass=o.lessonEnd&&ok>=8;
+    app.innerHTML=bar('Назад')+`<div class="res anim">${pass?'<div class="stamp">好</div>':''}<div class="big">${ok} / ${n}</div><p>${o.lessonEnd?(pass?'Урок пройден!':'Нужно 8 из 10 — потренируйся и попробуй ещё раз.'):Math.round(ok/Math.max(n,1)*100)+'% правильно'}</p></div>
+    ${wrong.length?`<h2>Ошибки — послушай ещё раз</h2>${[...new Map(wrong.map(q=>[q.s+q.t,q])).values()].map(q=>`<div class="wl"><span><b class="c${q.t}" style="font-size:22px">${mark(q.s,q.t)}</b> <span style="font-family:'Noto Serif SC'">${q.h||''}</span></span><button class="chip" data-p="${q.s},${q.t}">▶</button></div>`).join('')}`:''}
+    <div class="row"><button class="btn alt" id="again">Ещё раз</button><button class="btn" id="fin">${o.lessonEnd&&pass&&nextLesson()?'Следующий урок':'Готово'}</button></div>`;
+    onBack(o.back);app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[s,t]=b.dataset.p.split(',');play(s,+t)});
+    again.onclick=()=>session(o);fin.onclick=()=>{const nl=nextLesson();if(o.lessonEnd&&pass&&nl)lesson(nl);else o.back()};scrollTo(0,0);
+  };
+  ask();
 }
-function set(){
-  const n=pool().length;
-  app.innerHTML=`<h2>Согласные</h2><div class="chips">${INI.map(i=>`<button class="chip ${cfg.ini.includes(i)?'on':''}" data-i="${i}">${i}</button>`).join('')}</div>
-  <h2>Гласные</h2><div class="chips">${FIN.map(f=>`<button class="chip ${cfg.fin.includes(f)?'on':''}" data-f="${f}">${f}</button>`).join('')}</div>
-  <h2>Гласные без согласной</h2><div class="chips"><button class="chip ${cfg.solo?'on':''}" id="so">a, o, yi, wu, er, yu</button></div>
-  <p class="hint">В упражнениях: ${items().length} слогов, ${n} вариантов со всеми тонами.</p>
-  <div class="row"><button class="btn alt" id="def">Вернуть задание: b–h и a, o, i, u, er, ü</button></div>
-  <div class="row"><button class="btn alt" id="ts">▶ Проверить звук (妈 mā)</button></div>`;
+
+// ---------- progress ----------
+function progress(){
+  const it=items(mine());let a=0,b=0;for(const q of it){const x=D.st[q.s+q.t];if(x){a+=x[0];b+=x[1]}}
+  const tones=[1,2,3,4].map(t=>{let x=0,y=0;for(const q of it.filter(q=>q.t==t)){const z=D.st[q.s+q.t];if(z){x+=z[0];y+=z[1]}}return x+y?Math.round(x/(x+y)*100):null});
+  const cfr=[1,2,3,4].map(t=>D.cf[t]||[0,0,0,0,0]);
+  const worst=it.filter(q=>D.st[q.s+q.t]&&D.st[q.s+q.t][1]).sort((p,q)=>acc(p.s+p.t)-acc(q.s+q.t)).slice(0,10);
+  app.innerHTML=bar('Меню')+`<h1>Статистика</h1>
+  <div class="stats"><span><b>${a+b?Math.round(a/(a+b)*100):0}%</b>точность</span><span><b>${a+b}</b>ответов</span><span><b>${streak()}</b>дней подряд</span><span><b>${D.days.length}</b>дней занятий</span></div>
+  <h2>Карта слогов</h2><p class="hint" style="margin-top:0">Зелёный — 80%+ верно, жёлтый — 50–80%, красный — меньше 50%, белый — ещё не встречался. Нажми слог, чтобы послушать.</p>
+  ${chartTable(true)}<div id="pan"></div>
+  <h2>Тоны</h2><div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">${tones.map((v,i)=>`<div class="card" style="min-height:0;text-align:center"><b class="c${i+1}" style="font-size:22px">${mark('a',i+1)}</b><small>${v==null?'—':v+'%'}</small></div>`).join('')}</div>
+  <h2>С чем путаю тоны</h2><p class="hint" style="margin-top:0">Строка — какой тон прозвучал, столбец — что ты ответил (упражнение «Узнай тон»).</p>
+  <table class="cf"><tr><th></th>${[1,2,3,4].map(t=>`<th class="c${t}">${t}</th>`).join('')}</tr>${cfr.map((r,i)=>{const s=r[1]+r[2]+r[3]+r[4];return `<tr><th class="c${i+1}">${i+1}</th>${[1,2,3,4].map(j=>`<td class="${i+1==j?'d':''}">${s?Math.round(r[j]/s*100)+'%':'—'}</td>`).join('')}</tr>`}).join('')}</table>
+  <h2>Самые трудные</h2>${worst.length?worst.map(q=>{const x=D.st[q.s+q.t];return `<div class="wl"><span><b class="c${q.t}" style="font-size:20px">${mark(q.s,q.t)}</b> <span class="hint">верно ${x[0]}, ошибок ${x[1]}</span></span><button class="chip" data-p="${q.s},${q.t}">▶</button></div>`}).join(''):'<p class="hint">Пока ошибок нет.</p>'}
+  <div class="row" style="margin-top:20px"><button class="btn alt" id="rs">Сбросить весь прогресс</button></div>`;
+  onBack(home);
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>panel(b.dataset.c));
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const[s,t]=b.dataset.p.split(',');play(s,+t)});
+  rs.onclick=()=>{if(rs.dataset.c){D.st={};D.cf={};D.done={};D.days=[];save();progress()}else{rs.dataset.c=1;rs.textContent='Точно? Нажми ещё раз'}};
+  scrollTo(0,0);
+}
+function settings(){
+  const ss=mine();
+  app.innerHTML=bar('Меню')+`<h1>Что учу</h1><p class="hint">Влияет на упражнения, ошибки и статистику. Уроки всегда идут по полному заданию.</p>
+  <h2>Согласные</h2><div class="chips">${INI.map(i=>`<button class="chip ${D.ini.includes(i)?'on':''}" data-i="${i}">${i}</button>`).join('')}</div>
+  <h2>Гласные</h2><div class="chips">${FIN.map(f=>`<button class="chip ${D.fin.includes(f)?'on':''}" data-f="${f}">${f}</button>`).join('')}</div>
+  <h2>Гласные без согласной</h2><div class="chips"><button class="chip ${D.solo?'on':''}" id="so">a, o, yi, wu, er, yu</button></div>
+  <p class="hint">Сейчас: ${ss.length} слогов × 4 тона = ${ss.length*4} вариантов.</p>
+  <div class="row"><button class="btn alt" id="df">Вернуть задание: b–h и a, o, i, u, er, ü</button></div>
+  <div class="row"><button class="btn alt" id="ts">▶ Проверить звук (mā)</button></div>`;
+  onBack(home);
   const tg=(arr,v)=>arr.includes(v)?arr.filter(x=>x!=v):arr.concat(v);
-  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{cfg.ini=INI.filter(i=>tg(cfg.ini,b.dataset.i).includes(i));save();nav('set')});
-  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{cfg.fin=FIN.filter(f=>tg(cfg.fin,b.dataset.f).includes(f));save();nav('set')});
-  so.onclick=()=>{cfg.solo=!cfg.solo;save();nav('set')};
-  def.onclick=()=>{cfg.ini=INI.slice();cfg.fin=FIN.slice();cfg.solo=true;save();nav('set')};
-  ts.onclick=()=>say('妈');
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{D.ini=INI.filter(i=>tg(D.ini,b.dataset.i).includes(i));save();settings()});
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{D.fin=FIN.filter(f=>tg(D.fin,b.dataset.f).includes(f));save();settings()});
+  so.onclick=()=>{D.solo=!D.solo;save();settings()};
+  df.onclick=()=>{D.ini=INI.slice();D.fin=FIN.slice();D.solo=true;save();settings()};
+  ts.onclick=()=>play('ma',1);
 }
-nav('chart');
+// carry over old settings once
+try{const old=JSON.parse(localStorage.getItem('pinyin-bh-v1')||'null');if(old&&!localStorage.getItem(KEY)){if(old.ini)D.ini=old.ini;if(old.fin)D.fin=old.fin;if('solo'in old)D.solo=old.solo;save()}}catch(e){}
+if(!mine().length){D.ini=INI.slice();D.fin=FIN.slice();D.solo=true}
+home();
 }
 </script>
 </body>
